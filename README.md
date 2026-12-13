@@ -9,6 +9,7 @@ The script automates the manual feed update and verification process, helping ad
 ## Table of Contents
 
 - [Overview](#overview)
+- [Compatibility and Tested Environment](#compatibility-and-tested-environment)
 - [What Does the Script Do?](#what-does-the-script-do)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -19,6 +20,7 @@ The script automates the manual feed update and verification process, helping ad
 - [Troubleshooting](#troubleshooting)
 - [Important Notes](#important-notes)
 - [Project Structure](#project-structure)
+- [Reporting Issues](#reporting-issues)
 - [Contributing](#contributing)
 - [Disclaimer](#disclaimer)
 
@@ -49,6 +51,43 @@ This utility brings the manual update and validation process together into one e
 - Reviews GVMD and OSPD scanner logs.
 - Displays the final Docker service status.
 - Generates a timestamped execution log.
+
+## Compatibility and Tested Environment
+
+The script has been developed and tested against the following Greenbone Community Edition environment:
+
+| Component | Tested version |
+|---|---|
+| Greenbone Vulnerability Manager (GVMD) | 26.46.0 |
+| GVMD database revision | 283 |
+| Greenbone Community Feed release | 24.10 |
+| Deployment method | Greenbone Community Containers |
+| Container orchestration | Docker Compose v2 |
+| Operating environment | Linux |
+
+**Compatibility statement**
+
+The versions listed above represent the environment in which this script has been tested.
+
+Other GVMD versions, database revisions, Community Feed releases and Docker Compose configurations have not necessarily been tested or verified.
+
+The script uses specific Docker Compose service names, PostgreSQL database tables, GVMD commands and GMP functionality. Changes in Greenbone components or database structures may affect compatibility.
+
+If you are using a different version, please test the script in a suitable environment before using it on an operational deployment.
+
+Compatibility reports and contributions from users running other versions are welcome.
+
+### Important: Production deployment considerations
+
+Greenbone's official Community Containers documentation explicitly states that its container setup guide is intended for users who want to test new features or become familiar with Greenbone Community Edition. It is not intended for production setups.
+
+This utility does not change that limitation or provide production certification, official Greenbone support or a production deployment guarantee.
+
+Administrators should assess their deployment architecture, security requirements, backup arrangements, availability requirements and operational support independently.
+
+Official documentation:
+
+https://greenbone.github.io/docs/latest/22.4/container/
 
 ## What Does the Script Do?
 
@@ -105,7 +144,7 @@ Additional requirements:
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/greenbone-manual-feed-update.git
+git clone https://github.com/0xsan-z/greenbone-manual-feed-update.git
 ```
 
 Navigate into the directory:
@@ -295,7 +334,7 @@ A successful execution should show:
 
 ```text
 ============================================================
-             VALIDATION SUMMARY
+                 VALIDATION SUMMARY
 ============================================================
 
   [PASS] Feed image downloads
@@ -455,6 +494,45 @@ greenbone-manual-feed-update/
 └── .gitignore
 ```
 
+## Reporting Issues
+
+Community feedback is welcome. If you encounter an issue, unexpected behaviour or compatibility problem, please report it through the GitHub Issues section.
+
+**Before opening an issue:**
+
+1. Check whether the issue has already been reported.
+2. Confirm your Greenbone and GVMD versions.
+3. Include your GVMD database revision and Community Feed release.
+4. Describe the step where the problem occurred.
+5. Include the relevant error message and execution output.
+6. Explain what you expected to happen and what actually happened.
+
+**Useful information to include:**
+
+| Information | Example |
+|---|---|
+| GVMD version | 26.46.0 |
+| Database revision | 283 |
+| Community Feed release | 24.10 |
+| Operating system | Ubuntu 24.04 |
+| Docker version | Your installed version |
+| Docker Compose version | Your installed version |
+| Script version | Git tag or commit |
+| Failed step | Step 10 – Log Review |
+
+**Please remember:**
+
+- Remove passwords, authentication tokens and other credentials before sharing logs.
+- Redact public IP addresses, internal hostnames and other sensitive infrastructure information where appropriate.
+- Do not upload complete configuration files containing secrets.
+- Include only the relevant log sections needed to investigate the problem.
+
+You can report problems here:
+
+**[Open a GitHub Issue](../../issues/new)**
+
+Compatibility reports from users running different Greenbone versions are particularly useful for improving the script.
+
 ## Contributing
 
 Contributions, suggestions, bug reports and improvements are welcome.
@@ -468,11 +546,23 @@ If you find an issue:
 
 Pull requests are welcome for improvements, compatibility fixes and additional validation checks.
 
+When submitting changes, please consider:
+
+- Maintaining compatibility with existing supported environments.
+- Avoiding destructive operations against persistent data.
+- Providing clear error messages.
+- Documenting any new requirements.
+- Testing changes before submitting a pull request.
+
 ## Disclaimer
 
 This is a community-maintained utility and is not an official Greenbone product or an officially supported Greenbone update mechanism.
 
 It is provided as-is, without warranty.
+
+The script does not provide production certification or guarantee the suitability, security or availability of any Greenbone deployment.
+
+Greenbone's official Community Containers documentation states that its container setup guide is intended for testing and familiarisation, not production setups. Administrators are responsible for assessing whether their deployment architecture meets their operational and security requirements.
 
 Always review scripts before running them with elevated privileges and maintain appropriate backups before performing feed updates.
 
